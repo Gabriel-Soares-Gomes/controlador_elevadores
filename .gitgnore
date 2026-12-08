@@ -1,0 +1,8 @@
+# Arquivos temporarios de compilacao/simulacao do GHDL
+sim/work/
+*.cf
+*.ghw
+*.vcd
+
+# Arquivo do trabalho
+Trabalho_Pratico2_CL.pdf
