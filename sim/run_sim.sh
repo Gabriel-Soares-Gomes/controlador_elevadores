@@ -8,13 +8,19 @@ LOGDIR="sim/logs"
 mkdir -p "$WORKDIR" "$LOGDIR" "sim/imagens_de_forma_de_onda"
 
 echo "=== Compilando pacote e modulos (src/) ==="
-ghdl -a $STD --workdir="$WORKDIR" src/elevator_pkg.vhd
-ghdl -a $STD --workdir="$WORKDIR" src/elevator_datapath.vhd
-ghdl -a $STD --workdir="$WORKDIR" src/elevator_control_unit.vhd
-ghdl -a $STD --workdir="$WORKDIR" src/elevator_controller.vhd
-ghdl -a $STD --workdir="$WORKDIR" src/global_scheduler_datapath.vhd
-ghdl -a $STD --workdir="$WORKDIR" src/global_scheduler_control.vhd
-ghdl -a $STD --workdir="$WORKDIR" src/global_scheduler.vhd
-ghdl -a $STD --workdir="$WORKDIR" src/building_controller.vhd
+ghdl -a $STD -Wall --workdir="$WORKDIR" src/elevator_pkg.vhd
+ghdl -a $STD -Wall --workdir="$WORKDIR" src/elevator_datapath.vhd
+ghdl -a $STD -Wall --workdir="$WORKDIR" src/elevator_control_unit.vhd
+ghdl -a $STD -Wall --workdir="$WORKDIR" src/elevator_controller.vhd
+ghdl -a $STD -Wall --workdir="$WORKDIR" src/global_scheduler_datapath.vhd
+ghdl -a $STD -Wall --workdir="$WORKDIR" src/global_scheduler_control.vhd
+ghdl -a $STD -Wall --workdir="$WORKDIR" src/global_scheduler.vhd
+ghdl -a $STD -Wall --workdir="$WORKDIR" src/building_controller.vhd
+
+echo "=== Compilando e simulando tb_elevator_controller ==="
+ghdl -a $STD -Wall --workdir="$WORKDIR" tb/tb_elevator_controller.vhd
+ghdl -e $STD --workdir="$WORKDIR" tb_elevator_controller
+ghdl -r $STD --workdir="$WORKDIR" tb_elevator_controller \
+    --wave="sim/tb_elevator_controller.ghw" 2>&1 | tee "$LOGDIR/tb_elevator_controller.log"
 
 echo "=== Concluido com sucesso ==="
