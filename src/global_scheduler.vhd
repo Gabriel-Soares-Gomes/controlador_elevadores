@@ -1,3 +1,8 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+use work.elevator_pkg.all;
+
 entity global_scheduler is
     port (
         clk               : in  std_logic;
@@ -14,9 +19,6 @@ entity global_scheduler is
         e0_state          : in  elevator_state_t;
         e1_state          : in  elevator_state_t;
         e2_state          : in  elevator_state_t;
-        e0_pending        : in  request_vector_t;
-        e1_pending        : in  request_vector_t;
-        e2_pending        : in  request_vector_t;
         -- Confirmacao de atendimento dos elevadores
         e0_service_done   : in  std_logic;
         e1_service_done   : in  std_logic;

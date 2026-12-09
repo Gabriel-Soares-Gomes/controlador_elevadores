@@ -20,6 +20,7 @@ package elevator_pkg is
     subtype age_count_t      is unsigned(7 downto 0);      -- 0 a 255 ciclos
 
     type age_array_t is array (0 to MAX_FLOOR) of age_count_t;
+    type assigned_array_t is array (0 to NUM_ELEVATORS - 1) of request_vector_t;
 
     type direction_t is (
         DIR_DOWN,
