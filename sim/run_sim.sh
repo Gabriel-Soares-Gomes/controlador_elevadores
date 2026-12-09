@@ -23,4 +23,10 @@ ghdl -e $STD --workdir="$WORKDIR" tb_elevator_controller
 ghdl -r $STD --workdir="$WORKDIR" tb_elevator_controller \
     --wave="sim/tb_elevator_controller.ghw" 2>&1 | tee "$LOGDIR/tb_elevator_controller.log"
 
+echo "=== Compilando e simulando tb_global_scheduler ==="
+ghdl -a $STD -Wall --workdir="$WORKDIR" tb/tb_global_scheduler.vhd
+ghdl -e $STD --workdir="$WORKDIR" tb_global_scheduler
+ghdl -r $STD --workdir="$WORKDIR" tb_global_scheduler \
+    --wave="sim/tb_global_scheduler.ghw" 2>&1 | tee "$LOGDIR/tb_global_scheduler.log"
+
 echo "=== Concluido com sucesso ==="

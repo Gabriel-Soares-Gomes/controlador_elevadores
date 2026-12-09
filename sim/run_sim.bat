@@ -24,6 +24,12 @@ ghdl -e %STD% --workdir=%WORKDIR% tb_elevator_controller || goto :erro
 ghdl -r %STD% --workdir=%WORKDIR% tb_elevator_controller --wave=sim\tb_elevator_controller.ghw > "%LOGDIR%\tb_elevator_controller.log" 2>&1 || goto :erro
 type "%LOGDIR%\tb_elevator_controller.log"
 
+echo === Compilando e simulando tb_global_scheduler ===
+ghdl -a %STD% -Wall --workdir=%WORKDIR% tb\tb_global_scheduler.vhd || goto :erro
+ghdl -e %STD% --workdir=%WORKDIR% tb_global_scheduler || goto :erro
+ghdl -r %STD% --workdir=%WORKDIR% tb_global_scheduler --wave=sim\tb_global_scheduler.ghw > "%LOGDIR%\tb_global_scheduler.log" 2>&1 || goto :erro
+type "%LOGDIR%\tb_global_scheduler.log"
+
 echo === Concluido com sucesso ===
 exit /b 0
 
