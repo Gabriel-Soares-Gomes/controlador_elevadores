@@ -21,7 +21,7 @@ entity elevator_datapath is
         direction_load         : in  std_logic;
         next_direction         : in  direction_t;
 
-        -- Sinais de status para a parte de controle e modulo superior
+        -- Sinais de status para a parte de controle (control_unit) e modulo superior (building_controller)
         current_floor          : out floor_code_t;
         current_direction      : out direction_t;
         request_at_current     : out std_logic;
@@ -32,6 +32,7 @@ entity elevator_datapath is
         global_floor_valid     : out std_logic;
         invalid_local_request  : out std_logic;
         invalid_global_request : out std_logic;
+        
         pending_requests       : out request_vector_t;
         serviced_floor         : out floor_code_t
     );
