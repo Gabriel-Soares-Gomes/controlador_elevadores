@@ -68,8 +68,8 @@ begin
 
     global_valid_s <= '1' when (
         is_valid_floor(global_request_floor) and
-        not (to_integer(global_request_floor) = MAX_FLOOR and global_request_dir = DIR_UP) and
-        not (to_integer(global_request_floor) = 0 and global_request_dir = DIR_DOWN)
+        not (global_request_floor = to_unsigned(MAX_FLOOR, FLOOR_BITS) and global_request_dir = DIR_UP) and
+        not (global_request_floor = to_unsigned(0, FLOOR_BITS) and global_request_dir = DIR_DOWN)
     ) else '0';
 
     local_floor_valid  <= local_valid_s;

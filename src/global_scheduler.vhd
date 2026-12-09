@@ -41,17 +41,17 @@ end entity global_scheduler;
 architecture structural of global_scheduler is
 
     -- Sinais de controle: PC -> PO
-    signal register_calls_s      : std_logic;
-    signal commit_assignment_s   : std_logic;
-    signal clear_completed_s     : std_logic;
-    signal update_ages_s         : std_logic;
+    signal register_calls_s      : std_logic := '0';
+    signal commit_assignment_s   : std_logic := '0';
+    signal clear_completed_s     : std_logic := '0';
+    signal update_ages_s         : std_logic := '0';
 
     -- Sinais de status: PO -> PC
-    signal has_unassigned_call_s : std_logic;
-    signal candidate_valid_s     : std_logic;
-    signal candidate_elevator_s  : integer range 0 to NUM_ELEVATORS - 1;
-    signal candidate_floor_s     : floor_code_t;
-    signal candidate_direction_s : direction_t;
+    signal has_unassigned_call_s : std_logic := '0';
+    signal candidate_valid_s     : std_logic := '0';
+    signal candidate_elevator_s  : integer range 0 to NUM_ELEVATORS - 1 := 0;
+    signal candidate_floor_s     : floor_code_t := (others => '0');
+    signal candidate_direction_s : direction_t := DIR_IDLE;
 
 begin
 

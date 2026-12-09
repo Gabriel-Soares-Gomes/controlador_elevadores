@@ -66,22 +66,22 @@ architecture rtl of global_scheduler_datapath is
     signal age_down_reg      : age_array_t      := (others => (others => '0'));
 
     -- Vetores agrupados dos elevadores (combinacionais)
-    signal elev_floors_s        : floor_array_t;
-    signal elev_dirs_s          : dir_array_t;
-    signal elev_states_s        : state_array_t;
-    signal elev_service_done_s  : std_array_t;
-    signal elev_serviced_fl_s   : floor_array_t;
+    signal elev_floors_s        : floor_array_t := (others => (others => '0'));
+    signal elev_dirs_s          : dir_array_t   := (others => DIR_IDLE);
+    signal elev_states_s        : state_array_t := (others => IDLE);
+    signal elev_service_done_s  : std_array_t   := (others => '0');
+    signal elev_serviced_fl_s   : floor_array_t := (others => (others => '0'));
 
     -- Chamadas pendentes ainda nao atribuidas a nenhum elevador
-    signal unassigned_up_s      : request_vector_t;
-    signal unassigned_down_s    : request_vector_t;
+    signal unassigned_up_s      : request_vector_t := (others => '0');
+    signal unassigned_down_s    : request_vector_t := (others => '0');
 
     -- Sinais internos da logica combinacional de selecao de candidato
-    signal has_unassigned_s     : std_logic;
-    signal cand_valid_s         : std_logic;
-    signal cand_elev_s          : integer range 0 to NUM_ELEVATORS - 1;
-    signal cand_floor_s         : floor_code_t;
-    signal cand_dir_s           : direction_t;
+    signal has_unassigned_s     : std_logic := '0';
+    signal cand_valid_s         : std_logic := '0';
+    signal cand_elev_s          : integer range 0 to NUM_ELEVATORS - 1 := 0;
+    signal cand_floor_s         : floor_code_t := (others => '0');
+    signal cand_dir_s           : direction_t := DIR_IDLE;
 
 begin
 

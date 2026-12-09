@@ -49,6 +49,9 @@ package body elevator_pkg is
 
     function is_valid_floor(f : floor_code_t) return boolean is
     begin
+        if is_x(std_logic_vector(f)) then
+            return false;
+        end if;
         return (to_integer(f) <= MAX_FLOOR);
     end function is_valid_floor;
 
